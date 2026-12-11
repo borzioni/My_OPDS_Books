@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.application' version '8.10.1'
+}
+android {
+    namespace 'dev.catalogshelf'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'dev.myopdsbooks'
+        minSdk 29
+        targetSdk 36
+        versionCode 284
+        versionName '4.0.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+}
+dependencies {
+    implementation 'com.squareup.okhttp3:okhttp-android:5.5.1'
+}

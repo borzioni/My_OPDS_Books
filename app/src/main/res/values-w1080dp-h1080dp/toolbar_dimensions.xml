@@ -1,0 +1,5 @@
+<resources>
+    <dimen name="toolbar_icon_width">108.0dp</dimen>
+    <dimen name="toolbar_icon_height">104.399994dp</dimen>
+    <dimen name="toolbar_icon_padding">18.0dp</dimen>
+</resources>
