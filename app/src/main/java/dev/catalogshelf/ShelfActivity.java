@@ -330,7 +330,7 @@ public final class ShelfActivity extends Activity {
             @Override public void run() {
                 heading.setText(frames[step]);
                 step = (step + 1) % frames.length;
-                heading.postDelayed(this,350);
+                heading.postDelayed(this,500);
             }
         };
         loadingDots.run();

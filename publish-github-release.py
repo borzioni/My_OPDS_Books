@@ -1,4 +1,4 @@
-﻿"""Archive OPDS sources and publish GitHub releases from a verified source commit."""
+"""Archive OPDS sources and publish GitHub releases from a verified source commit."""
 import argparse
 from pathlib import Path
 import re
@@ -66,6 +66,12 @@ def publish(version, apk, archive, checkout):
         if committed.replace(b"\r\n", b"\n") != content.replace(b"\r\n", b"\n") or (
                 Path(name).suffix.lower() == ".png" and committed != content):
             raise SystemExit(f"The GitHub commit differs from the build source: {name}")
+    tag = f"refs/tags/{version}"
+    refs = run("git", "ls-remote", f"https://github.com/{REPO}.git", tag, tag+"^{}",
+               cwd=checkout, capture=True).decode().splitlines()
+    tags = dict((ref, sha) for sha, ref in (line.split() for line in refs))
+    if tags and tags.get(tag+"^{}", tags.get(tag)) != commit:
+        raise SystemExit("The release tag already points to a different commit")
     run("gh", "release", "create", version, str(apk), str(archive), "--repo", REPO,
         "--target", commit, "--title", version, "--generate-notes")
 
@@ -92,6 +98,8 @@ def main():
         if not shutil.which("gh"):
             parser.error("GitHub CLI (gh) with repository write access is required")
     if args.attach:
+        if version_of(read_archive(archive)["app/build.gradle"]) != version:
+            raise SystemExit("Source archive version does not match the release")
         run("gh", "release", "upload", version, str(archive), "--repo", REPO)
     if args.publish:
         publish(version, apk, archive, args.publish)

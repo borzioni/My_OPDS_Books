@@ -75,5 +75,6 @@ try {
 }
 Run $java @('-jar',$signer,'verify','--verbose',$apk)
 Run (Join-Path $buildTools 'aapt2.exe') @('dump','badging',$apk)
+Run python @((Join-Path $root 'publish-github-release.py'),"${versionName}-${versionCode}")
 
 

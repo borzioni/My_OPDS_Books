@@ -8,7 +8,7 @@ android {
         applicationId 'dev.myopdsbooks'
         minSdk 29
         targetSdk 36
-        versionCode 284
+        versionCode 285
         versionName '4.0.0'
     }
     compileOptions {
